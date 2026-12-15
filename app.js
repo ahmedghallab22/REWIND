@@ -114,17 +114,6 @@ const DRESS_CODE_SLOTS = [
       "شبشب / سليبر",
     ],
   },
-  {
-    key: "extras",
-    label: "5. إضافات",
-    correct: "ساعة بس / بدون إضافات",
-    options: [
-      "ساعة بس / بدون إضافات",
-      "كاب",
-      "نضارة شمس جوه القاعة",
-      "شنطة ضهر على الكتف",
-    ],
-  },
 ];
 
 // ==========================================
@@ -1863,7 +1852,7 @@ function startDressCodePhase() {
         <span class="hour-status-pill is-alert">قبل التجمع</span>
       </div>
       <h2 class="stage-title">جهّز لبسك قبل ما تنزل</h2>
-      <p class="stage-desc">اختار طقم الإيفينت المناسب من الـ 5 خانات اللي تحت عشان تتحرك على نقطة التجمع.</p>
+      <p class="stage-desc">اختار طقم الإيفينت المناسب من الـ 4 خانات اللي تحت عشان تتحرك على نقطة التجمع.</p>
       <div id="wardrobeContainer"></div>
       <button type="button" class="btn btn-primary" id="confirmDressBtn" disabled>
         تأكيد اللبس وفتح الموبايل 📱
