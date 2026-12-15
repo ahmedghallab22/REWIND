@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070a12" />
+  <title>REWIND — LIVE CONTROL EDITION | YLY</title>
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Broadcast Scanline & Ambient Grid -->
+  <div class="broadcast-bg" aria-hidden="true"></div>
+
+  <!-- Persistent Broadcast Control Header -->
+  <header class="broadcast-header" id="broadcastHeader">
+    <div class="header-top-row">
+      <div class="logos-strip">
+        <div class="logo-pill">
+          <img src="YLY.avif" alt="شعار اتحاد YLY" class="brand-logo" />
+        </div>
+        <div class="logo-divider"></div>
+        <div class="logo-pill">
+          <img src="وزارة_الشباب_والرياضة.png" alt="شعار وزارة الشباب والرياضة" class="brand-logo" />
+        </div>
+      </div>
+
+      <div class="live-pill is-lost" id="livePill">
+        <span class="live-dot" id="liveDot"></span>
+        <span class="live-text" id="liveText">LIVE — SIGNAL LOST</span>
+      </div>
+    </div>
+
+    <div class="header-telemetry-row">
+      <div class="telemetry-item">
+        <span class="telemetry-label">التوقيت</span>
+        <span class="telemetry-value time-chip" id="hudTime">05:00 PM</span>
+      </div>
+
+      <div class="telemetry-item telemetry-stability">
+        <div class="stability-head">
+          <span class="telemetry-label">STABILITY</span>
+          <span class="telemetry-value" id="hudStabilityText">0%</span>
+        </div>
+        <div class="stability-track">
+          <div class="stability-fill" id="hudStabilityBar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="telemetry-item">
+        <span class="telemetry-label">الكود</span>
+        <span class="telemetry-value code-chip" id="hudCode">RWD----</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Shell -->
+  <main class="app-shell" id="appShell">
+    <!-- SCREEN 1: SPLASH / HOOK -->
+    <section class="screen active" id="screenSplash">
+      <div class="splash-card broadcast-panel">
+        <div class="signal-lost-banner">
+          <div class="glitch-bar">
+            <span class="rec-dot"></span>
+            <span>🔴 LIVE — SIGNAL LOST | STABILITY: 0%</span>
+          </div>
+          <div class="static-waves" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="splash-logos">
+          <img src="YLY.avif" alt="شعار YLY" class="splash-logo-img" />
+          <span class="splash-x">×</span>
+          <img src="وزارة_الشباب_والرياضة.png" alt="شعار وزارة الشباب والرياضة" class="splash-logo-img" />
+        </div>
+
+        <div class="edition-badge">REWIND — LIVE CONTROL EDITION</div>
+        <h1 class="splash-title">انقذ البث المباشر قبل الانهيار</h1>
+
+        <p class="splash-story">
+          الساعة 5:00 مساءً… إيفينت YLY كان شغال لايف قدام الكاميرات والـ VIPs، لكن التنظيم انهار والبث اتقفل! معاك محاولة تعمل ⏪ REWIND وترجع لبداية اليوم وتنقذ البث، وكل قرار هتختاره هيصنع نهاية مختلفة في التايم لاين بتاعك.
+        </p>
+
+        <form id="startForm" class="start-form" novalidate>
+          <div class="input-group">
+            <label for="fullNameInput" class="input-label">الاسم الثلاثي (بالعربي)</label>
+            <input
+              type="text"
+              id="fullNameInput"
+              class="text-input"
+              placeholder="مثال: أحمد محمد علي"
+              autocomplete="name"
+              required
+            />
+            <p class="input-error" id="nameError" role="alert"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-rewind-start" id="startBtn">
+            <span>⏪ ابدأ REWIND</span>
+          </button>
+        </form>
+
+        <div class="local-attempt-hint" id="localAttemptHint"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE SIMULATION STAGE -->
+    <section class="screen" id="screenStage">
+      <!-- Timeline Progress Strip (visible during Phase 2) -->
+      <div class="timeline-strip hidden" id="timelineStrip">
+        <div class="tl-node" data-hour="0">
+          <span class="tl-dot"></span>
+          <span class="tl-time">10:15 AM</span>
+        </div>
+        <div class="tl-line"></div>
+        <div class="tl-node" data-hour="1">
+          <span class="tl-dot"></span>
+          <span class="tl-time">11:40 AM</span>
+        </div>
+        <div class="tl-line"></div>
+        <div class="tl-node" data-hour="2">
+          <span class="tl-dot"></span>
+          <span class="tl-time">01:10 PM</span>
+        </div>
+        <div class="tl-line"></div>
+        <div class="tl-node" data-hour="3">
+          <span class="tl-dot"></span>
+          <span class="tl-time">02:30 PM</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Stage Mount -->
+      <div id="stageMount"></div>
+    </section>
+
+    <!-- SCREEN 3: FINAL NEWSPAPER FRONT PAGE -->
+    <section class="screen" id="screenFinal">
+      <div class="final-actions-top">
+        <div class="sync-badge" id="sheetSyncStatus">جاري حفظ المحاولة في السجل...</div>
+      </div>
+
+      <!-- Printable Newspaper Card -->
+      <article class="newspaper-card" id="newspaperCard">
+        <div class="paper-top-strip">
+          <span>عدد خاص — تغطية حصرية</span>
+          <span id="paperDateText">توقيت القاهرة</span>
+        </div>
+
+        <div class="paper-masthead">
+          <img src="YLY.avif" alt="YLY" class="paper-logo" />
+          <div class="paper-title-wrap">
+            <h2 class="paper-title">جريدة REWIND</h2>
+            <p class="paper-subtitle">النسخة الخاصة — غرفة كنترول YLY</p>
+          </div>
+          <img src="وزارة_الشباب_والرياضة.png" alt="وزارة الشباب والرياضة" class="paper-logo" />
+        </div>
+
+        <div class="paper-meta-bar">
+          <div class="meta-cell">
+            <span class="meta-k">المنظم:</span>
+            <strong class="meta-v" id="paperName">—</strong>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-k">كود المحاولة:</span>
+            <strong class="meta-v mono" id="paperCode">RWD-0000</strong>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-k">رقم المحاولة:</span>
+            <strong class="meta-v" id="paperAttempt">#1</strong>
+          </div>
+        </div>
+
+        <div class="paper-ending-tag" id="paperEndingTag">تقرير التايم لاين</div>
+
+        <h1 class="paper-headline" id="paperHeadline">—</h1>
+        <p class="paper-lead" id="paperLead">—</p>
+
+        <div class="paper-stats-grid">
+          <div class="paper-stat-box">
+            <span class="stat-label">حالة الدريس كود</span>
+            <strong class="stat-value" id="paperDressStatus">—</strong>
+            <span class="stat-sub" id="paperDressViolations"></span>
+          </div>
+          <div class="paper-stat-box">
+            <span class="stat-label">سكور الإشارات</span>
+            <strong class="stat-value" id="paperSignalScore">0 / 9</strong>
+            <span class="stat-sub" id="paperSignalErrors">أخطاء: 0</span>
+          </div>
+          <div class="paper-stat-box">
+            <span class="stat-label">استقرار البث</span>
+            <strong class="stat-value" id="paperStability">0%</strong>
+            <span class="stat-sub" id="paperBroadcastBadge">LIVE</span>
+          </div>
+        </div>
+
+        <div class="paper-decisions-box">
+          <div class="decisions-title">ملخص القرارات في التايم لاين:</div>
+          <p class="decisions-text" id="paperDecisions">—</p>
+        </div>
+
+        <div class="paper-footer">
+          <span>YOUTH LEADING YOUTH — CENTRAL CONTROL</span>
+          <span>REWIND — LIVE CONTROL EDITION</span>
+        </div>
+      </article>
+
+      <div class="final-buttons">
+        <button type="button" class="btn btn-success btn-download" id="downloadPngBtn">
+          <span>📥 تحميل الصفحة الأولى كصورة (PNG)</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="replayBtn">
+          <span>🔄 محاولة جديدة في تايم لاين آخر</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Action Button (Same slot: Phone -> Transforms to Line of Sight at 10:15 AM) -->
+  <button type="button" class="fab-control hidden" id="floatingControlBtn" aria-label="أداة التحكم">
+    <span class="fab-icon" id="fabIcon">📱</span>
+    <span class="fab-label" id="fabLabel">الموبايل</span>
+    <span class="fab-badge" id="fabBadge">2</span>
+  </button>
+
+  <!-- Line of Sight (👁️ خط النظر) Drawer / Modal -->
+  <div class="drawer-backdrop hidden" id="sightDrawerBackdrop">
+    <div class="drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="sightDrawerTitle">
+      <div class="drawer-handle"></div>
+      <div class="drawer-header">
+        <div>
+          <h3 class="drawer-title" id="sightDrawerTitle">👁️ خط النظر — بنك الإشارات</h3>
+          <p class="drawer-sub" id="sightDrawerSub">0 / 9 إشارات مفتوحة</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeSightDrawerBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="sight-hint hidden" id="sightSelectHint">
+        اضغط على الإشارة المناسبة لإرسالها وحل الموقف الميداني
+      </div>
+      <div class="sight-grid" id="sightGrid"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner hidden" id="toastBanner" role="status"></div>
+
+  <!-- Fullscreen Transition Overlay (On Duty / Clock Advance) -->
+  <div class="transition-overlay hidden" id="transitionOverlay">
+    <div class="transition-box" id="transitionBox">
+      <div class="transition-icon" id="transitionIcon">⏪</div>
+      <div class="transition-clock hidden" id="transitionClock">10:15 AM</div>
+      <h2 class="transition-title" id="transitionTitle">REWINDING...</h2>
+      <p class="transition-desc" id="transitionDesc"></p>
+    </div>
+  </div>
+
+  <!-- 3.5-Second Breaking News Collapse Overlay -->
+  <div
+    class="breaking-news-overlay hidden"
+    id="breakingNewsOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="عاجل — انقطاع البث المباشر"
+  >
+    <div class="crt-scanlines" aria-hidden="true"></div>
+    <div class="breaking-alert-flash" aria-hidden="true"></div>
+
+    <div class="cinematic-top-bar">
+      <div class="breaking-live-pill">
+        <span class="cinematic-rec-dot"></span>
+        <span>BREAKING</span>
+      </div>
+      <button type="button" class="cinematic-skip-btn" id="breakingSkipBtn">
+        <span>تخطي ⏭️</span>
+      </button>
+    </div>
+
+    <div class="breaking-stage">
+      <div class="breaking-banner-bar">
+        <span>BREAKING NEWS | عاجل — انقطاع البث المباشر</span>
+      </div>
+
+      <div class="breaking-center-card">
+        <img src="YLY.avif" alt="YLY" class="breaking-logo" />
+        <div class="breaking-signal-badge">🔴 LIVE — SIGNAL LOST | 05:00 PM</div>
+        <h2 class="breaking-main-title">توقف البث المباشر لإيفينت YLY فجأة!</h2>
+        <p class="breaking-sub-copy">
+          المنظم <strong id="breakingFullName">—</strong> • كود <strong class="mono" id="breakingAttemptCode">RWD-0000</strong>
+        </p>
+      </div>
+    </div>
+
+    <div class="breaking-ticker-wrap" aria-hidden="true">
+      <div class="breaking-ticker-label">عاجل</div>
+      <div class="breaking-ticker-track">
+        <span class="breaking-ticker-text">
+          عاجل: انهيار التنظيم وإغلاق البث المباشر لإيفينت YLY في تمام الساعة 05:00 PM... غرفة الكنترول تسجل فقدان الإشارة أمام الكاميرات وكبار الشخصيات...
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6-Second Fullscreen Cinematic Rewind Intro -->
+  <div
+    class="cinematic-intro-overlay hidden"
+    id="cinematicIntroOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="مقدمة استعادة البث"
+  >
+    <div class="crt-scanlines" aria-hidden="true"></div>
+    <div class="vhs-noise-layer" aria-hidden="true"></div>
+    <div class="vhs-tracking-bars" id="cineTrackingBars" aria-hidden="true">
+      <span class="tracking-bar"></span>
+      <span class="tracking-bar"></span>
+    </div>
+    <div class="crt-flash-layer" id="cineFlashLayer" aria-hidden="true"></div>
+
+    <div class="cinematic-top-bar">
+      <div class="cinematic-rec-pill">
+        <span class="cinematic-rec-dot"></span>
+        <span>REC ●</span>
+      </div>
+      <button type="button" class="cinematic-skip-btn" id="cinematicSkipBtn">
+        <span>تخطي ⏭️</span>
+      </button>
+    </div>
+
+    <div class="cinematic-stage">
+      <!-- Act 1: System Collapse (0.0s -> 1.5s) -->
+      <div class="cine-act" id="cineAct1">
+        <div class="cine-alert-badge">
+          <span class="cine-alert-main">CRITICAL FAILURE — 05:00 PM</span>
+          <span class="cine-alert-sub">LIVE SIGNAL LOST</span>
+        </div>
+
+        <div class="cine-logo-wrap" id="cineLogoWrap">
+          <img src="YLY.avif" alt="YLY" class="cine-logo" />
+        </div>
+
+        <div class="cine-terminal" id="cineTerminal">
+          <div class="cine-term-line" id="cineTermLine1">
+            <span class="term-prefix">&gt;</span>
+            <span>المنظم:</span>
+            <strong id="cineFullName">—</strong>
+          </div>
+          <div class="cine-term-line" id="cineTermLine2">
+            <span class="term-prefix">&gt;</span>
+            <span>كود المحاولة:</span>
+            <strong class="mono" id="cineAttemptCode">RWD-0000</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Act 2 & Act 3 Clock + Teasers / Lock-In (1.5s -> 6.0s) -->
+      <div class="cine-act" id="cineAct23">
+        <div class="cine-phase-pill" id="cinePhasePill">⏪ REWINDING TIMELINE</div>
+
+        <div class="cine-clock" id="cineClock">05:00 PM</div>
+
+        <!-- Act 2 Crisis Teaser Slot -->
+        <div class="cine-teaser-slot" id="cineTeaserSlot">
+          <div class="cine-teaser-card" id="cineTeaserCard">
+            <span class="cine-teaser-time" id="cineTeaserTime">02:30 PM</span>
+            <p class="cine-teaser-text" id="cineTeaserText"></p>
+          </div>
+        </div>
+
+        <!-- Act 3 Final Lock-In Message -->
+        <div class="cine-lock-panel" id="cineLockPanel">
+          <p class="cine-lock-msg" id="cineLockMessage"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- html2canvas CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
